@@ -29,7 +29,11 @@ class HomePage(BasePage):
         self.product_prices = page.get_by_test_id("product-price")
 
         self.price_slider_max = page.get_by_role("slider").nth(1)
-        self.footer_github = page.get_by_test_id("footer-learn-github")
+        self.footer_github = page.get_by_test_id("footer-learn-github").or_(
+            page.get_by_role("contentinfo").get_by_role(
+                "link", name="GitHub repo", exact=True
+            )
+        )
         self.pagination_next = page.get_by_test_id("pagination-next")
 
     def open(self):
