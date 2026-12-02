@@ -1,0 +1,14 @@
+{
+  "method": "GET",
+  "path": "/products/search?q=zzz-no-such-tool",
+  "status": 200,
+  "body": {
+    "current_page": 1,
+    "data": [],
+    "from": null,
+    "last_page": 1,
+    "per_page": 9,
+    "to": null,
+    "total": 0
+  }
+}

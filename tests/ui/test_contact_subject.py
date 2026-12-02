@@ -7,6 +7,7 @@ from pages.contact_page import ContactPage
 
 
 @pytest.mark.ui
+@pytest.mark.regression
 def test_contact_requires_a_subject(page):
     """Goal: check the Subject validation message.
     Precondition: no subject is selected on the contact form.

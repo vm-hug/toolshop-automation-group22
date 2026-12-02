@@ -1,43 +1,21 @@
-# toolshop-automation-group22
+# Toolshop Automation · Nhóm 22
 
-## Test case Sprint 1
+Bộ kiểm thử cuối kỳ sử dụng Python 3.12, Pytest, Playwright và pytest-bdd.
+Page Object nằm trong `pages/`, fixture trong `conftest.py`, dữ liệu tham số
+trong `data/`. Báo cáo lỗi xem tại [BUG_REPORT.md](docs/BUG_REPORT.md).
 
-| ID   | Chức năng | Các bước                                       | Dữ liệu                               | Kết quả mong đợi                                |
-| ---- | --------- | ---------------------------------------------- | ------------------------------------- | ----------------------------------------------- |
-| SM01 | Tìm kiếm  | Mở trang chủ, nhập từ khóa, tìm kiếm           | pliers                                | Có kết quả; mọi tên đều chứa pliers             |
-| SM02 | Giỏ hàng  | Mở Claw Hammer, đặt số lượng 3, thêm vào giỏ   | Claw Hammer, 3                        | Toast thành công; badge bằng 3                  |
-| SM03 | Đăng nhập | Nhập email không tồn tại và mật khẩu, gửi form | nobody-here@example.com, mật khẩu sai | Hiện lỗi; vẫn ở trang đăng nhập                 |
-| SM04 | Liên hệ   | Mở Contact, để trống, gửi form                 | Biểu mẫu trống                        | Hiện Subject is required và Message is required |
+## Phân công
 
-## AI hỗ trợ
+| Tài khoản GitHub | Phần việc thể hiện trong lịch sử |
+| --- | --- |
+| `vm-hug` | Khung Page Object, smoke, API, BDD, CI và regression của các Sprint. |
+| `hung220405` | Merge PR #2 và review PR #4. Cần bổ sung commit nội dung đứng tên theo phần việc cuối kỳ. |
 
-AI hỗ trợ giải thích Page Object Model và đề xuất nội dung smoke test.
+Nhóm điền tên sinh viên và cập nhật phần phụ trách theo commit thực tế trước khi nộp.
 
-## CI
+## Cài đặt và chạy
 
-![CI](https://github.com/vm-hug/toolshop-automation-group22/actions/workflows/ci.yml/badge.svg)
-
-Workflow chạy toàn bộ bộ kiểm thử trên Chromium, Firefox và WebKit.
-Mỗi trình duyệt lưu báo cáo HTML và bằng chứng của test lỗi.
-
-## BDD
-
-Luồng: tìm kiếm sản phẩm → mở chi tiết → thêm vào giỏ → kiểm tra tiền.
-
-Feature: tests/bdd/features/shopping_cart.feature
-
-Chạy riêng BDD:
-
-```bash
-pytest tests/bdd -v
-
-```
-
-## Sprint 3 — Regression trên Toolshop BUGGY
-
-### Cài đặt và chạy
-
-Dùng Python 3.12. Sau khi tạo môi trường ảo, cài dependency và trình duyệt:
+Trên macOS/Linux, ưu tiên Python 3.12:
 
 ```bash
 python3.12 -m venv .venv
@@ -47,82 +25,108 @@ python -m playwright install chromium firefox webkit
 test -f .env || cp .env.example .env
 ```
 
-Chạy PROD với cấu hình mặc định của `.env`:
+Trên Windows PowerShell:
 
-```bash
-unset BASE_URL API_URL ROUTE_PREFIX
-python -m pytest -v
-python -m pytest -m smoke -v
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m playwright install chromium firefox webkit
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Chạy toàn bộ bộ test trên BUGGY bằng chính các assertion của PROD:
+Đặt `BASE_URL`, `API_URL`, `ROUTE_PREFIX` trong `.env` theo phần PROD
+của `.env.example`. Biến đã export ở terminal sẽ được ưu tiên.
 
 ```bash
-BASE_URL=https://with-bugs.practicesoftwaretesting.com \
-API_URL=https://api-with-bugs.practicesoftwaretesting.com ROUTE_PREFIX='/#' \
-python -m pytest -v -n 2 --tracing retain-on-failure \
-  --screenshot only-on-failure --html=report-buggy.html --self-contained-html
+python -m pytest -n 2
+python -m pytest -m smoke
+python -m pytest tests/bdd -v
 ```
 
-Hai môi trường dùng chung bộ test. `--browser firefox` hoặc `--browser webkit` chọn trình duyệt khác. Báo cáo chi tiết và ảnh lỗi nằm ở [docs/BUG_REPORT.md](docs/BUG_REPORT.md). Báo cáo HTML, trace thô và file môi trường để ngoài Git.
+Mở terminal riêng cho BUGGY. Đặt biến môi trường cho cùng bộ test
+(macOS/Linux dùng `export`, PowerShell dùng `$env:TEN_BIEN = 'giá trị'`):
 
-### Phạm vi kiểm thử
+| Biến | Giá trị BUGGY |
+| --- | --- |
+| `BASE_URL` | `https://with-bugs.practicesoftwaretesting.com` |
+| `API_URL` | `https://api-with-bugs.practicesoftwaretesting.com` |
+| `ROUTE_PREFIX` | `/#` |
 
-Bốn ca smoke được liệt kê ở đầu README. Các ca còn lại được nhóm theo hành vi dưới đây. Mỗi dòng tham số ở các ca data-driven và BDD sinh một ca kiểm thử riêng.
+```bash
+python -m pytest -n 2 --tracing retain-on-failure --screenshot only-on-failure --html=report-buggy.html --self-contained-html
+```
 
-| ID | Chức năng | Bước chính và dữ liệu | Kết quả mong đợi |
-|---|---|---|---|
-| UI05 | Tài nguyên bị chặn | Chặn ảnh rồi mở trang chủ | Danh sách sản phẩm vẫn hiện |
-| UI06 | Danh sách rỗng | Giả lập phản hồi danh mục rỗng | Trang hiển thị thông báo không có sản phẩm |
-| UI07 | Xác thực Subject | Gửi form liên hệ khi Subject trống | Hiện chính xác `Subject is required` ở trường Subject |
-| UI08 | Thanh trượt giá | Giảm giới hạn tối đa bằng PageDown | Lưới khớp phản hồi mới và giá nằm trong giới hạn |
-| UI09 | Tải tệp lên | Đính kèm tệp có nội dung rồi bấm Send | Hiện `File should be empty.` |
-| UI10 | Mở tab mới | Bấm liên kết GitHub ở chân trang | Tab mới tới đường dẫn repository Toolshop, trang gốc vẫn mở |
-| UI11 | Chi tiết sản phẩm | Mở Claw Hammer từ danh mục | Tiêu đề khớp và đơn giá dương |
-| UI12 | Tài khoản | Tạo context từ `storage_state`, mở Account | Vẫn ở Account và thấy liên kết Profile |
-| RG-a | Thêm vào giỏ | Thêm 1 Combination Pliers | Toast xác nhận thêm thành công |
-| RG-b | Thành tiền | Thêm 2 Combination Pliers, mở giỏ | Thành tiền bằng đơn giá × số lượng, khớp tổng giỏ |
-| RG-c | Tìm kiếm rỗng | Tìm `zzz-no-such-tool` | Lưới rỗng, có thông báo không có sản phẩm |
-| RG-d | Đăng nhập trống | Gửi form đăng nhập để trống | Ở lại trang đăng nhập, hiện lỗi bắt buộc cho cả hai trường |
-| RG-e | Nhãn điều hướng | Mở trang chủ, đọc liên kết và nút tìm | Hiện đúng Contact và Search |
-| RG-f | Phân trang | Đọc `total` và `per_page` của trang đầu | Hiện nút trang sau theo locator của bài nếu còn sản phẩm |
-| RG-g | Tìm kiếm API | Gọi tìm kiếm bằng từ `wrench` | Có kết quả, tên từng sản phẩm chứa từ khóa |
-| API01 | Danh mục | GET trang sản phẩm đầu tiên | HTTP 200, dữ liệu phân trang và trường hợp lệ |
-| API02 | Tìm sản phẩm | GET với 4 từ khóa trong `data/search_keywords.json` | Tất cả tên kết quả khớp từ khóa |
-| API03 | Lỗi truy cập | GET hồ sơ không token hoặc sản phẩm không tồn tại | HTTP 401 hoặc 404 tương ứng |
-| API04 | Đăng ký lỗi | POST dữ liệu đăng ký rỗng | HTTP 422 và lỗi bắt buộc |
-| API05 | Hồ sơ có token | Đăng nhập tài khoản test rồi GET hồ sơ | Trả đúng thông tin tài khoản |
-| API06 | Giỏ hàng | Tạo giỏ, POST thêm 2 sản phẩm rồi GET giỏ | Giỏ lưu đúng sản phẩm và số lượng |
-| BDD01 | Hành trình mua hàng | Tìm Combination Pliers × 1 hoặc Claw Hammer × 3 rồi mở giỏ | Giỏ có đúng sản phẩm, thành tiền và tổng nhất quán |
+Fixture tạo tài khoản riêng qua API cho các ca cần đăng nhập.
+Các ca kiểm giỏ khách có context hoặc giỏ mới. Xem [báo cáo lỗi](docs/BUG_REPORT.md)
+để phân biệt lỗi sản phẩm và khác biệt giữa PROD và BUGGY.
 
-### Kiểm chứng và bằng chứng
+## GitHub Actions
 
-Kết quả trên Toolshop công khai ngày 02/12/2026, Python 3.12, chạy hai worker. Bộ suite thu thập 31 ca, trong đó 20 ca mang marker `ui`.
+![CI](https://github.com/vm-hug/toolshop-automation-group22/actions/workflows/ci.yml/badge.svg)
 
-| Môi trường | Trình duyệt | Kết quả |
-|---|---|---|
-| PROD | Chromium | `31 passed` |
-| PROD | Firefox | `31 passed` |
-| PROD | WebKit | `31 passed` |
-| BUGGY | Chromium | `16 passed, 14 failed, 1 error` cho toàn suite. Cả 7 ca B4.4 đều đỏ. |
+CI dựng Toolshop bằng Docker và chạy toàn suite trên Chromium, Firefox và WebKit.
+Ma trận dùng `fail-fast: false` để giữ kết quả đủ ba trình duyệt.
+Job PROD dùng `-n 2 --reruns 1` để giới hạn tải và chạy lại một lần
+khi lỗi chập chờn. Job BUGGY dùng `-n 2` và chạy mỗi ca một lần, lưu HTML và trace ngay cả khi
+phát hiện lỗi. Trên máy cá nhân, có thể chỉnh số worker theo tài nguyên máy.
 
-[Ảnh báo cáo PROD chạy trên máy cá nhân](docs/screenshots/prod-local.png). Lượt Docker local trên Mac không qua khâu khởi động do lỗi mô phỏng AMD64. Kết quả GitHub Actions của job mới cần được xác nhận trên PR.
+**Mốc Sprint 3 trên main:** [CI #5](https://github.com/vm-hug/toolshop-automation-group22/actions/runs/46933707399).
+Khi mở PR cuối kỳ, chờ cả ba job PROD xanh và lưu link của lượt chạy mới.
 
-- [Workflow và lịch sử chạy GitHub Actions](https://github.com/vm-hug/toolshop-automation-group22/actions/workflows/ci.yml).
-- Job PROD chạy Chromium, Firefox và WebKit. Job bổ sung `BUGGY (chromium)` dựng `sprint5-with-bugs`, chạy toàn bộ suite và lưu artifact `report-buggy`.
-- [Ảnh Trace Viewer từ lượt chạy local của nhóm](docs/screenshots/trace-viewer.png) cho thấy ca kiểm tra thành tiền dòng trên BUGGY.
-- [Báo cáo 5 lỗi và bằng chứng](docs/BUG_REPORT.md). Ảnh lượt CI Sprint 3 sẽ lấy từ Actions sau khi branch được đẩy lên và workflow chạy xong.
+![Lượt CI xanh trên main sau Sprint 3](docs/screenshots/ci-green.png)
 
-### Sử dụng AI trong Sprint 3
+![Trace Viewer của ca lỗi thành tiền giỏ hàng](docs/screenshots/trace-viewer.png)
+
+## Bảng test case
+
+| ID | Chức năng | Mô tả | Bước chính | Dữ liệu | Kết quả mong đợi |
+| --- | --- | --- | --- | --- | --- |
+| UI01 | Liên hệ | Kiểm điểm lỗi Subject | Gửi form không chọn chủ đề | Subject trống | Hiện chính xác lỗi Subject |
+| UI02 | Tìm kiếm | Tìm hàng có kết quả | Nhập và gửi truy vấn | pliers | Lưới có kết quả, tên chứa pliers |
+| UI03 | Chi tiết | Thêm nhiều sản phẩm | Mở chi tiết, nhập số lượng, thêm giỏ | Claw Hammer × 3 | Toast xác nhận, badge bằng 3 |
+| UI04 | Xác thực | Thông tin đăng nhập sai | Điền form rồi bấm Login | Email không tồn tại | Hiện lỗi và ở lại trang đăng nhập |
+| UI05 | Liên hệ | Gửi form trống | Mở Contact rồi bấm Send | Các trường trống | Hiện lỗi bắt buộc cho Subject và Message |
+| UI06 | Chi tiết | Xác nhận thêm thành công | Mở chi tiết và thêm giỏ | Slip Joint Pliers | Toast đúng thông báo thêm thành công |
+| UI07 | Giỏ hàng | Tính thành tiền | Thêm hàng, mở giỏ, đọc giá dòng và tổng | Slip Joint Pliers × 2 | Đơn giá × số lượng bằng giá dòng và tổng giỏ một dòng |
+| UI08 | Tìm kiếm | Tìm không có kết quả | Gửi truy vấn không khớp | zzz-no-such-tool | Lưới rỗng và hiện thông báo |
+| UI09 | Xác thực | Bỏ trống thông tin | Bấm Login với form trống | Email và mật khẩu trống | Hiện lỗi riêng của hai trường |
+| UI10 | Điều hướng | Nhãn điều hướng | Mở trang chủ và đọc nhãn | Giao diện tiếng Anh | Đúng chữ Contact và Search |
+| UI11 | Danh mục | Phân trang | So metadata API và lưới UI | Trang đầu | Có nút Next nếu còn trang |
+| UI12 | Bộ lọc | Giới hạn giá | Giảm thanh trượt bằng PageDown | Mức giá tối đa mới | Lưới khớp phản hồi và giá không vượt giới hạn |
+| UI13 | Liên hệ | Tệp không rỗng | Đính kèm tệp rồi bấm Send | Tệp TXT có nội dung | Hiện File should be empty |
+| UI14 | Điều hướng | Mở tab mới | Bấm link GitHub ở footer | Liên kết repository Toolshop | Đúng URL ở tab mới, tab gốc giữ nguyên |
+| UI15 | Chi tiết | Mở một sản phẩm | Bấm sản phẩm trong lưới | Claw Hammer | Tiêu đề khớp và đơn giá dương |
+| UI16 | Tài khoản | Tái sử dụng phiên đăng nhập | Mở Account từ context mới | Storage state của tài khoản test | Ở trang Account và thấy Profile |
+| UI17 | Bộ lọc | Lọc theo danh mục | Chọn Hammer rồi đọc lưới | Hammer | Mọi sản phẩm hiển thị đều là búa |
+| UI18 | Sắp xếp | Sắp xếp giá tăng | Chọn giá tăng và đọc lưới | price,asc | Giá không giảm |
+| UI19 | Sắp xếp | Sắp xếp giá giảm | Chọn giá giảm và đọc lưới | price,desc | Giá không tăng |
+| UI20 | Giỏ hàng | Quay lại mua tiếp | Thêm hàng, mở giỏ rồi bấm Continue Shopping | Claw Hammer × 1 | Trở về trang chủ và thấy danh mục |
+| NET01 | Mạng | Chặn ảnh | Chặn request ảnh rồi mở trang chủ | Các định dạng ảnh | Request bị chặn, danh sách vẫn hiện |
+| NET02 | Mạng | Giả lập danh mục rỗng | Intercept API rồi mở trang chủ | HTTP 200, data rỗng | Hiện thông báo và lưới rỗng |
+| NET03 | Mạng | Giả lập API hỏng | Intercept API rồi mở Contact | HTTP 500 | Danh mục rỗng và Contact vẫn dùng được |
+| API01 | Giỏ hàng | Lưu số lượng | Tạo giỏ, POST hàng rồi GET giỏ | Sản phẩm động × 2 | Chỉ có một dòng đúng mã và số lượng |
+| API02 | Danh mục | Cấu trúc JSON | GET trang đầu | page=1 | HTTP 200, đúng trường và kiểu dữ liệu |
+| API03 | Tìm kiếm | Từ khóa từ JSON | GET tìm sản phẩm | pliers | Tên kết quả khớp pliers |
+| API04 | Tìm kiếm | Từ khóa từ JSON | GET tìm sản phẩm | hammer | Tên kết quả khớp hammer |
+| API05 | Tìm kiếm | Từ khóa từ JSON | GET tìm sản phẩm | saw | Tên kết quả khớp saw |
+| API06 | Tìm kiếm | Từ khóa từ JSON | GET tìm sản phẩm | wrench | Tên kết quả khớp wrench |
+| API07 | Xác thực | Thiếu token | GET hồ sơ | Không có Authorization | HTTP 401 |
+| API08 | Danh mục | Không tìm thấy tài nguyên | GET chi tiết | ID không tồn tại | HTTP 404 |
+| API09 | Xác thực | Thiếu dữ liệu đăng ký | POST đăng ký | JSON rỗng | HTTP 422 và lỗi email, password |
+| API10 | Tài khoản | Hồ sơ có token | GET hồ sơ bằng bearer token | Tài khoản do fixture tạo | HTTP 200 và đúng email |
+| API11 | Xác thực | Cấp token | POST đăng nhập | Thông tin tài khoản do fixture tạo | HTTP 200, bearer token không rỗng |
+| API12 | Tìm kiếm | Hồi quy tìm kiếm cờ lê | GET tìm kiếm và đọc toàn bộ tên | wrench | Có kết quả, mọi tên chứa wrench |
+| BDD01 | Mua hàng | Thêm kìm và kiểm tiền | Tìm, mở chi tiết, thêm giỏ, kiểm giá | Slip Joint Pliers × 1 | Đúng hàng, tiền dòng và tổng |
+| BDD02 | Mua hàng | Thêm búa và kiểm tiền | Tìm, mở chi tiết, thêm giỏ, kiểm giá | Claw Hammer × 3 | Đúng hàng, tiền dòng và tổng |
+
+## Sử dụng AI
 
 | Phần | AI hỗ trợ | Đối chiếu, chỉnh sửa và xác nhận |
 |---|---|---|
 | Contact thiếu Subject | Đề xuất test dựa trên lỗi của biểu mẫu | Kiểm Subject trống và đúng thông báo tại locator đã xác minh `subject-error` |
 | Phủ UI còn thiếu | Đề xuất test thanh trượt, tệp đính kèm và tab mới | Đối chiếu DOM và thông báo thực tế. Test tab cô lập phản hồi từ GitHub nhưng vẫn kiểm đích popup |
 | CI BUGGY và báo cáo | Soạn job Docker và mẫu báo cáo | Dùng kết quả chạy thực tế của repo nhóm. Các ca trùng hiện tượng và khác biệt môi trường được phân loại riêng |
+| Hoàn thiện cuối kỳ | Codex hỗ trợ bổ sung ca danh mục, sắp xếp, giỏ hàng, route 500, token và cập nhật báo cáo | Đối chiếu đề, Page Object, log pytest và kết quả PROD/BUGGY. Nhóm review phần mình đứng tên trước khi merge. |
 
-### Phân công và vấn đáp
-
-Lịch sử Git ghi nhận các phần Sprint 1, Sprint 2 và Sprint 2b qua PR #1 đến #3. Nhóm cần xác nhận tên từng thành viên và phần việc tương ứng khi nộp. Có thể đối chiếu bằng `git log --format='%h %an %s'`.
-
-Khi luyện vấn đáp, mỗi thành viên chọn hai đoạn code mình phụ trách và trình bày trong hai phút. Ví dụ, giải thích cách lấy đơn giá trước khi thêm giỏ và vì sao phải kiểm cả thành tiền dòng lẫn tổng giỏ. Với CI, giải thích ba biến môi trường BUGGY, lý do giữ artifact nếu test đỏ và cách mở trace.
+Xem [nhật ký kiểm tra](docs/FINAL_VERIFICATION.md) để biết các lệnh và kết quả kiểm tra của đồ án.

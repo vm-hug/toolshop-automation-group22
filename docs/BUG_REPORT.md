@@ -1,6 +1,6 @@
 # Báo cáo lỗi Toolshop BUGGY · Group 22
 
-Các lỗi được tái hiện ngày 02/12/2026 bằng Chromium, từ suite của nhóm trên nhánh `feature/sprint-3`. Cùng các ca dưới đây đạt khi chạy trên PROD. Ảnh và dữ liệu phản hồi được lấy từ lượt BUGGY của repo nhóm.
+Các lỗi được tái hiện ngày 02/12/2026 bằng Chromium, từ suite của nhóm trên nhánh `feature/sprint-3`. Cùng các ca dưới đây đạt khi chạy trên PROD. Ảnh và dữ liệu phản hồi được lấy từ lượt BUGGY của repo nhóm. Ngày 03/12/2026, nhóm chạy lại suite trên `feature/final` và ghi thêm BUG-006. Dữ liệu giỏ của test hiện dùng Slip Joint Pliers vì Combination Pliers hết hàng trên PROD công khai. Ảnh BUG-001 và BUG-002 vẫn là bằng chứng của lần tái hiện với Combination Pliers.
 
 ```bash
 BASE_URL=https://with-bugs.practicesoftwaretesting.com \
@@ -16,6 +16,7 @@ python -m pytest tests/ui/test_regression.py -v \
 | BUG-003 | Xác thực | Đăng nhập trống thiếu phản hồi riêng cho từng trường | B4.d |
 | BUG-004 | Điều hướng | Nhãn trang liên hệ viết sai chính tả | B4.e |
 | BUG-005 | Tìm kiếm | API trả lại các sản phẩm không liên quan | B4.g |
+| BUG-006 | Tìm kiếm | Danh sách rỗng nhưng thiếu thông báo | B4.c |
 
 ## BUG-001 — Thêm sản phẩm thành công nhưng toast báo lỗi
 
@@ -27,7 +28,7 @@ python -m pytest tests/ui/test_regression.py -v \
 
 **Thực tế** Toast hiện `Oeps, something went wrong.` dù biểu tượng giỏ tăng lên 1. Ca smoke thêm búa có thể đỏ vì cùng hành vi, nên chỉ tính một lỗi toast.
 
-**Test** `tests/ui/test_regression.py::test_b4_a_add_to_cart_shows_a_toast`.
+**Test** `tests/ui/test_regression.py::test_product_add_to_cart_shows_success_toast`.
 
 **Bằng chứng** [Khung hình lấy từ trace lúc toast xuất hiện](screenshots/BUG-001.jpg).
 
@@ -41,7 +42,7 @@ python -m pytest tests/ui/test_regression.py -v \
 
 **Thực tế** Dòng sản phẩm hiển thị `$00.00`, còn tổng giỏ hiển thị `$28.30`.
 
-**Test** `tests/ui/test_regression.py::test_b4_b_cart_has_a_total`. Các kịch bản BDD đỏ vì cùng sai lệch được gộp vào lỗi này.
+**Test** `tests/ui/test_regression.py::test_cart_multiple_units_show_correct_line_and_order_totals`. Các kịch bản BDD đỏ vì cùng sai lệch được gộp vào lỗi này.
 
 **Bằng chứng** [Ảnh giỏ hàng](screenshots/BUG-002.png) · [Trace Viewer](screenshots/trace-viewer.png).
 
@@ -55,7 +56,7 @@ python -m pytest tests/ui/test_regression.py -v \
 
 **Thực tế** Chỉ hiện `Invalid email or password`, nên người dùng không nhận được hướng dẫn cho trường đang để trống.
 
-**Test** `tests/ui/test_regression.py::test_b4_d_login_empty_form_stays_on_login`.
+**Test** `tests/ui/test_regression.py::test_login_empty_form_shows_required_field_errors`.
 
 **Bằng chứng** [Ảnh biểu mẫu trống](screenshots/BUG-003.png).
 
@@ -68,7 +69,7 @@ python -m pytest tests/ui/test_regression.py -v \
 
 **Thực tế** Liên kết đến trang liên hệ hiển thị `Contakt`.
 
-**Test** `tests/ui/test_regression.py::test_b4_e_header_has_contact_and_search`.
+**Test** `tests/ui/test_regression.py::test_header_navigation_and_search_show_correct_labels`.
 
 **Bằng chứng** [Ảnh thanh điều hướng](screenshots/BUG-004.png).
 
@@ -81,9 +82,23 @@ python -m pytest tests/ui/test_regression.py -v \
 
 **Thực tế** Phản hồi HTTP 200 chứa cả `Phillips Screwdriver` và `Circular Saw`. Hai tên này là ví dụ rõ ràng về sản phẩm không liên quan tới cờ lê.
 
-**Test** `tests/ui/test_regression.py::test_b4_g_search_api_finds_wrench` và ca dữ liệu `wrench` trong `tests/api/test_products_api.py`. Cả hai cùng phát hiện một lỗi.
+**Test** `tests/ui/test_regression.py::test_product_search_wrench_returns_only_matching_products` và ca dữ liệu `wrench` trong `tests/api/test_products_api.py`. Cả hai cùng phát hiện một lỗi.
 
 **Bằng chứng** [Request trong Trace Viewer](screenshots/BUG-005.png) · [Tên sản phẩm trích từ phản hồi trong trace](evidence/BUG-005.json).
+
+## BUG-006 — Tìm kiếm rỗng không có thông báo
+
+1. Mở trang chủ BUGGY.
+2. Tìm `zzz-no-such-tool`.
+3. So sánh phần danh mục với phản hồi của `GET /products/search`.
+
+**Mong đợi** Lưới rỗng và hiển thị `There are no products found.`, giống ca đạt trên PROD.
+
+**Thực tế** API trả HTTP 200 với `data: []` và `total: 0`. Vùng kết quả vẫn trống và không hiện thông báo. Ca route giả lập danh mục rỗng kiểm cùng hành vi, nên chỉ tính một lỗi.
+
+**Test** `tests/ui/test_regression.py::test_search_unknown_keyword_shows_empty_catalogue_message`.
+
+**Bằng chứng** [Ảnh lúc test lỗi](screenshots/BUG-006.png) · [Phản hồi trích từ trace](evidence/BUG-006.json).
 
 ## Phân loại các ca đỏ khác
 

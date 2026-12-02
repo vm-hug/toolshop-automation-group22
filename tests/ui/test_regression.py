@@ -8,12 +8,12 @@ from pages.home_page import HomePage
 from pages.login_page import LoginPage
 
 
-CART_ITEM = "Combination Pliers"
+CART_ITEM = "Slip Joint Pliers"
 
 
 @pytest.mark.regression
 @pytest.mark.ui
-def test_b4_a_add_to_cart_shows_a_toast(page):
+def test_product_add_to_cart_shows_success_toast(page):
     """Goal: verify add-to-cart feedback.
     Precondition: the product is available.
     Expected: the toast confirms the product was added."""
@@ -24,7 +24,7 @@ def test_b4_a_add_to_cart_shows_a_toast(page):
 
 @pytest.mark.regression
 @pytest.mark.ui
-def test_b4_b_cart_has_a_total(page):
+def test_cart_multiple_units_show_correct_line_and_order_totals(page):
     """Goal: verify the line and cart totals.
     Precondition: two units of an available product are added to an empty cart.
     Expected: the line total equals unit price times quantity, and matches the cart total."""
@@ -45,7 +45,7 @@ def test_b4_b_cart_has_a_total(page):
 
 @pytest.mark.regression
 @pytest.mark.ui
-def test_b4_c_search_without_results_counts_zero(page):
+def test_search_unknown_keyword_shows_empty_catalogue_message(page):
     """Goal: verify the empty search state.
     Precondition: the query matches no products.
     Expected: the grid is empty and the page displays the no-products message."""
@@ -56,7 +56,7 @@ def test_b4_c_search_without_results_counts_zero(page):
 
 @pytest.mark.regression
 @pytest.mark.ui
-def test_b4_d_login_empty_form_stays_on_login(page):
+def test_login_empty_form_shows_required_field_errors(page):
     """Goal: verify required fields on the login form.
     Precondition: email and password are blank.
     Expected: both fields show a required message and the page stays on login."""
@@ -69,7 +69,7 @@ def test_b4_d_login_empty_form_stays_on_login(page):
 
 @pytest.mark.regression
 @pytest.mark.ui
-def test_b4_e_header_has_contact_and_search(page):
+def test_header_navigation_and_search_show_correct_labels(page):
     """Goal: verify the names of the homepage controls.
     Precondition: the homepage is open.
     Expected: the link reads Contact and the button reads Search."""
@@ -82,7 +82,7 @@ def test_b4_e_header_has_contact_and_search(page):
 
 @pytest.mark.regression
 @pytest.mark.ui
-def test_b4_f_home_lists_products(page, api):
+def test_catalogue_multiple_pages_shows_next_page_control(page, api):
     """Goal: verify the catalogue has the next-page control specified by the exercise.
     Precondition: the first catalogue page has loaded.
     Expected: pagination-next is visible if the API reports more than one page."""
@@ -102,7 +102,7 @@ def test_b4_f_home_lists_products(page, api):
 
 @pytest.mark.regression
 @pytest.mark.api
-def test_b4_g_search_api_finds_wrench(api):
+def test_product_search_wrench_returns_only_matching_products(api):
     """Goal: verify API search relevance.
     Precondition: the catalogue contains products named wrench.
     Expected: the search returns results and each name contains wrench."""

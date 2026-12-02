@@ -94,7 +94,7 @@ jobs:
       - name: Run full suite on BUGGY
         run: >
           python -m pytest --browser chromium
-          -n 2 --reruns 1
+          -n 2
           --tracing retain-on-failure
           --screenshot only-on-failure
           --html=report-buggy.html --self-contained-html

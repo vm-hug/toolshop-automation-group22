@@ -28,6 +28,7 @@ class HomePage(BasePage):
         self.sorting_completed = page.get_by_test_id("sorting_completed")
         self.product_prices = page.get_by_test_id("product-price")
 
+        self.filter_completed = page.get_by_test_id("filter_completed")
         self.price_slider_max = page.get_by_role("slider").nth(1)
         self.footer_github = page.get_by_test_id("footer-learn-github").or_(
             page.get_by_role("contentinfo").get_by_role(
@@ -43,6 +44,11 @@ class HomePage(BasePage):
         ):
             super().open()
 
+        return self
+
+    def filter_by_category(self, category: str):
+        with self.page.expect_response(lambda response: PRODUCT_LIST.search(response.url)):
+            self.page.get_by_label(category, exact=True).check()
         return self
 
     def search(self, keyword: str):
