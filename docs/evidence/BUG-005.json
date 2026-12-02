@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "https://api-with-bugs.practicesoftwaretesting.com/products/search?q=wrench",
+  "status": 200,
+  "product_names": [
+    "Adjustable Wrench",
+    "Angled Spanner",
+    "Phillips Screwdriver",
+    "Circular Saw"
+  ]
+}

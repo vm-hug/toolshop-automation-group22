@@ -12,9 +12,11 @@ class ContactPage(BasePage):
         self.subject = page.get_by_test_id("subject")
         self.message = page.get_by_test_id("message")
         self.attachment = page.get_by_test_id("attachment")
+        self.attachment_error = page.get_by_test_id("attachment-error")
         self.submit_button = page.get_by_test_id("contact-submit")
         self.success = page.get_by_role("alert")
         self.errors = page.locator("[data-test$='-error']")
+        self.subject_error = page.get_by_test_id("subject-error")
 
     def fill_form(self, first: str, last: str, email: str, subject: str, message: str):
         self.first_name.fill(first)

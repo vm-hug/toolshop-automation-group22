@@ -28,8 +28,9 @@ class HomePage(BasePage):
         self.sorting_completed = page.get_by_test_id("sorting_completed")
         self.product_prices = page.get_by_test_id("product-price")
 
-        # B2/B4 (later): price_slider_max = page.get_by_role("slider").nth(1)
-
+        self.price_slider_max = page.get_by_role("slider").nth(1)
+        self.footer_github = page.get_by_test_id("footer-learn-github")
+        self.pagination_next = page.get_by_test_id("pagination-next")
 
     def open(self):
         """Chờ phản hồi tải danh sách ban đầu, kể cả rỗng hoặc lỗi."""
