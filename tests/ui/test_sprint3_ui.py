@@ -11,7 +11,7 @@ from pages.contact_page import ContactPage
 from pages.home_page import PRODUCT_LIST, HomePage
 
 
-pytestmark = pytest.mark.ui
+pytestmark = [pytest.mark.ui, pytest.mark.regression]
 
 
 def test_catalogue_lower_price_limit_filters_displayed_products(page):
@@ -96,3 +96,43 @@ def test_account_restored_login_can_open_profile(logged_in_page):
     account = AccountPage(logged_in_page).open()
     expect(logged_in_page).to_have_url(re.compile(r"/account$"))
     expect(account.nav_profile).to_be_visible()
+
+
+def test_catalogue_category_hammer_shows_only_hammers(page):
+    """Goal: verify that selecting a category narrows the catalogue.
+    Precondition: the Hammer category is available on the home page.
+    Expected: the refreshed grid contains only products in that category."""
+    home = HomePage(page).open().filter_by_category("Hammer")
+    expect(home.filter_completed).to_be_visible()
+    names = home.product_names.all_inner_texts()
+    assert names and all("hammer" in name.casefold() for name in names), names
+
+
+@pytest.mark.parametrize(
+    "direction, descending", [("asc", False), ("desc", True)], ids=["ascending", "descending"]
+)
+def test_catalogue_price_sort_orders_results(page, direction, descending):
+    """Goal: verify both price sort directions.
+    Precondition: the initial catalogue contains products with different prices.
+    Expected: visible product prices match the selected sort order."""
+    home = HomePage(page).open().sort_by(f"price,{direction}")
+    expect(home.sorting_completed).to_be_visible()
+    prices = home.prices()
+    assert len(set(prices)) >= 2, prices
+    assert prices == sorted(prices, reverse=descending), prices
+
+
+def test_cart_continue_shopping_reopens_catalogue(page):
+    """Goal: verify a shopper can return from the cart to the catalogue.
+    Precondition: a fresh session has added one Hammer to its cart.
+    Expected: Continue Shopping returns to the home page and shows products."""
+    product_name = "Hammer"
+    home = HomePage(page).open()
+    home_url = page.url
+    product = home.open_product(product_name).add_to_cart()
+    expect(product.cart_quantity).to_have_text("1")
+    cart = product.go_to_cart()
+    expect(cart.product_titles).to_have_text([product_name])
+    cart.continue_shopping.click()
+    expect(page).to_have_url(home_url)
+    expect(home.product_names.first).to_be_visible()

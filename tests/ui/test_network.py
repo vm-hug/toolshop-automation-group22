@@ -4,12 +4,10 @@ import re
 import pytest
 from playwright.sync_api import expect
 
-from pages.home_page import HomePage
+from pages.home_page import PRODUCT_LIST, HomePage
 
 
-pytestmark = pytest.mark.ui
-
-PRODUCT_LIST = re.compile(r"/products(\?.*)?$")
+pytestmark = [pytest.mark.ui, pytest.mark.regression]
 
 EMPTY_PAGE = {
     "current_page": 1,
@@ -72,3 +70,15 @@ def test_home_empty_product_response_shows_no_results(page):
     expect(home.product_names).to_have_count(0)
 
     assert mocked, "Route giả lập chưa chạy"
+
+
+def test_catalogue_product_api_failure_preserves_navigation(page):
+    """Goal: verify the page still offers navigation when the catalogue API fails.
+    Precondition: the product-list API responds with HTTP 500.
+    Expected: the grid is empty and the user can still open Contact."""
+    page.route(PRODUCT_LIST, lambda route: route.fulfill(status=500, json={"message": "Test failure"}))
+    home = HomePage(page).open()
+    expect(home.product_names).to_have_count(0)
+    expect(home.nav_contact).to_be_visible()
+    contact = home.go_to_contact()
+    expect(contact.submit_button).to_be_visible()

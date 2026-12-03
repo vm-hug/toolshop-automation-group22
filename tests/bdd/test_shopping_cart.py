@@ -8,6 +8,7 @@ from pages.home_page import HomePage
 pytestmark = [
     pytest.mark.bdd,
     pytest.mark.ui,
+    pytest.mark.regression,
 ]
 
 scenarios("shopping_cart.feature")

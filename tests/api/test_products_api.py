@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 
-pytestmark = pytest.mark.api
+pytestmark = [pytest.mark.api, pytest.mark.regression]
 
 DATA_FILE = (
     Path(__file__).resolve().parents[2]
