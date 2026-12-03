@@ -8,7 +8,7 @@ from pages.home_page import HomePage
 from pages.login_page import LoginPage
 
 
-CART_ITEM = "Slip Joint Pliers"
+CART_ITEM = "Combination Pliers"
 
 
 @pytest.mark.regression

@@ -2,6 +2,7 @@
 
 Kiểm tra ngày 03/12/2026 trên nhánh `feature/final` của repo nhóm.
 Python 3.12.16, Pytest 9.2.0, macOS. Mốc GitHub là commit `294a465` trên `main`.
+Các bước 1–5 ghi lại lần triển khai trước. Kết quả sau khi khôi phục dữ liệu theo hướng dẫn xem ở bước 6.
 
 ## 1. Tạo nhánh và chạy mốc
 
@@ -89,3 +90,32 @@ Xem [BUG_REPORT.md](BUG_REPORT.md). HTML và trace gốc nằm trong thư mục 
 - Kết quả ở trên là từ Toolshop công khai. Khi review PR cuối kỳ, đối chiếu
   thêm kết quả Docker CI với đúng commit của PR, điền tên và phần việc của
   từng thành viên, rồi lấy một lượt approve từ người khác trong nhóm.
+
+## 6. Kiểm tra sau khi khôi phục dữ liệu theo hướng dẫn
+
+Dữ liệu hiện tại dùng `Combination Pliers` cho các ca hồi quy giỏ.
+BDD dùng `Combination Pliers × 2` và `Claw Hammer × 3` theo mục 7.
+Ca Continue Shopping dùng `Hammer` theo mục 3.4.
+Tại thời điểm chạy lại, API PROD trả `in_stock: true` cho Combination Pliers.
+
+```bash
+export BASE_URL=https://practicesoftwaretesting.com
+export API_URL=https://api.practicesoftwaretesting.com
+export ROUTE_PREFIX=''
+.venv/bin/python -m pytest -n 2 -q --output /private/tmp/group22-guide-final-prod
+```
+
+PROD Chromium: **37 passed** trong 39,85 giây.
+
+```bash
+export BASE_URL=https://with-bugs.practicesoftwaretesting.com
+export API_URL=https://api-with-bugs.practicesoftwaretesting.com
+export ROUTE_PREFIX='/#'
+.venv/bin/python -m pytest -n 2 -q --output /private/tmp/group22-guide-buggy \
+  tests/bdd/test_shopping_cart.py tests/ui/test_regression.py \
+  -k 'pliers or success_toast or correct_line_and_order_totals'
+```
+
+BUGGY Chromium: **3 failed** như dự kiến. Hai ca thành tiền thấy `0.0`
+thay vì `28.30`, ca toast thiếu thông báo thêm thành công.
+Firefox, WebKit và CI GitHub chưa chạy lại cho lần chỉnh dữ liệu này.

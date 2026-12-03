@@ -87,8 +87,8 @@ Khi mở PR cuối kỳ, chờ cả ba job PROD xanh và lưu link của lượt
 | UI03 | Chi tiết | Thêm nhiều sản phẩm | Mở chi tiết, nhập số lượng, thêm giỏ | Claw Hammer × 3 | Toast xác nhận, badge bằng 3 |
 | UI04 | Xác thực | Thông tin đăng nhập sai | Điền form rồi bấm Login | Email không tồn tại | Hiện lỗi và ở lại trang đăng nhập |
 | UI05 | Liên hệ | Gửi form trống | Mở Contact rồi bấm Send | Các trường trống | Hiện lỗi bắt buộc cho Subject và Message |
-| UI06 | Chi tiết | Xác nhận thêm thành công | Mở chi tiết và thêm giỏ | Slip Joint Pliers | Toast đúng thông báo thêm thành công |
-| UI07 | Giỏ hàng | Tính thành tiền | Thêm hàng, mở giỏ, đọc giá dòng và tổng | Slip Joint Pliers × 2 | Đơn giá × số lượng bằng giá dòng và tổng giỏ một dòng |
+| UI06 | Chi tiết | Xác nhận thêm thành công | Mở chi tiết và thêm giỏ | Combination Pliers | Toast đúng thông báo thêm thành công |
+| UI07 | Giỏ hàng | Tính thành tiền | Thêm hàng, mở giỏ, đọc giá dòng và tổng | Combination Pliers × 2 | Đơn giá × số lượng bằng giá dòng và tổng giỏ một dòng |
 | UI08 | Tìm kiếm | Tìm không có kết quả | Gửi truy vấn không khớp | zzz-no-such-tool | Lưới rỗng và hiện thông báo |
 | UI09 | Xác thực | Bỏ trống thông tin | Bấm Login với form trống | Email và mật khẩu trống | Hiện lỗi riêng của hai trường |
 | UI10 | Điều hướng | Nhãn điều hướng | Mở trang chủ và đọc nhãn | Giao diện tiếng Anh | Đúng chữ Contact và Search |
@@ -101,7 +101,7 @@ Khi mở PR cuối kỳ, chờ cả ba job PROD xanh và lưu link của lượt
 | UI17 | Bộ lọc | Lọc theo danh mục | Chọn Hammer rồi đọc lưới | Hammer | Mọi sản phẩm hiển thị đều là búa |
 | UI18 | Sắp xếp | Sắp xếp giá tăng | Chọn giá tăng và đọc lưới | price,asc | Giá không giảm |
 | UI19 | Sắp xếp | Sắp xếp giá giảm | Chọn giá giảm và đọc lưới | price,desc | Giá không tăng |
-| UI20 | Giỏ hàng | Quay lại mua tiếp | Thêm hàng, mở giỏ rồi bấm Continue Shopping | Claw Hammer × 1 | Trở về trang chủ và thấy danh mục |
+| UI20 | Giỏ hàng | Quay lại mua tiếp | Thêm hàng, mở giỏ rồi bấm Continue Shopping | Hammer × 1 | Trở về trang chủ và thấy danh mục |
 | NET01 | Mạng | Chặn ảnh | Chặn request ảnh rồi mở trang chủ | Các định dạng ảnh | Request bị chặn, danh sách vẫn hiện |
 | NET02 | Mạng | Giả lập danh mục rỗng | Intercept API rồi mở trang chủ | HTTP 200, data rỗng | Hiện thông báo và lưới rỗng |
 | NET03 | Mạng | Giả lập API hỏng | Intercept API rồi mở Contact | HTTP 500 | Danh mục rỗng và Contact vẫn dùng được |
@@ -117,7 +117,7 @@ Khi mở PR cuối kỳ, chờ cả ba job PROD xanh và lưu link của lượt
 | API10 | Tài khoản | Hồ sơ có token | GET hồ sơ bằng bearer token | Tài khoản do fixture tạo | HTTP 200 và đúng email |
 | API11 | Xác thực | Cấp token | POST đăng nhập | Thông tin tài khoản do fixture tạo | HTTP 200, bearer token không rỗng |
 | API12 | Tìm kiếm | Hồi quy tìm kiếm cờ lê | GET tìm kiếm và đọc toàn bộ tên | wrench | Có kết quả, mọi tên chứa wrench |
-| BDD01 | Mua hàng | Thêm kìm và kiểm tiền | Tìm, mở chi tiết, thêm giỏ, kiểm giá | Slip Joint Pliers × 1 | Đúng hàng, tiền dòng và tổng |
+| BDD01 | Mua hàng | Thêm kìm và kiểm tiền | Tìm, mở chi tiết, thêm giỏ, kiểm giá | Combination Pliers × 2 | Đúng hàng, tiền dòng và tổng |
 | BDD02 | Mua hàng | Thêm búa và kiểm tiền | Tìm, mở chi tiết, thêm giỏ, kiểm giá | Claw Hammer × 3 | Đúng hàng, tiền dòng và tổng |
 
 ## Sử dụng AI

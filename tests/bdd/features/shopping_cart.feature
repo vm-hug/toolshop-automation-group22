@@ -17,5 +17,5 @@ Feature: Shopping cart
 
     Examples:
       | keyword | product            | quantity |
-      | pliers  | Slip Joint Pliers  | 1        |
+      | pliers  | Combination Pliers | 2        |
       | hammer  | Claw Hammer        | 3        |

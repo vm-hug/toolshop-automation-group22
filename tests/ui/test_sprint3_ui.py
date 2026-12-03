@@ -124,9 +124,9 @@ def test_catalogue_price_sort_orders_results(page, direction, descending):
 
 def test_cart_continue_shopping_reopens_catalogue(page):
     """Goal: verify a shopper can return from the cart to the catalogue.
-    Precondition: a fresh session has added one Claw Hammer to its cart.
+    Precondition: a fresh session has added one Hammer to its cart.
     Expected: Continue Shopping returns to the home page and shows products."""
-    product_name = "Claw Hammer"
+    product_name = "Hammer"
     home = HomePage(page).open()
     home_url = page.url
     product = home.open_product(product_name).add_to_cart()

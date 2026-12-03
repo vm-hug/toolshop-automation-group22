@@ -1,6 +1,6 @@
 # Báo cáo lỗi Toolshop BUGGY · Group 22
 
-Các lỗi được tái hiện ngày 02/12/2026 bằng Chromium, từ suite của nhóm trên nhánh `feature/sprint-3`. Cùng các ca dưới đây đạt khi chạy trên PROD. Ảnh và dữ liệu phản hồi được lấy từ lượt BUGGY của repo nhóm. Ngày 03/12/2026, nhóm chạy lại suite trên `feature/final` và ghi thêm BUG-006. Dữ liệu giỏ của test hiện dùng Slip Joint Pliers vì Combination Pliers hết hàng trên PROD công khai. Ảnh BUG-001 và BUG-002 vẫn là bằng chứng của lần tái hiện với Combination Pliers.
+Các lỗi được tái hiện ngày 02/12/2026 bằng Chromium, từ suite của nhóm trên nhánh `feature/sprint-3`. Cùng các ca dưới đây đạt khi chạy trên PROD. Ảnh và dữ liệu phản hồi được lấy từ lượt BUGGY của repo nhóm. Ngày 03/12/2026, nhóm chạy lại suite trên `feature/final` và ghi thêm BUG-006. Dữ liệu giỏ của test dùng Combination Pliers theo hướng dẫn cuối kỳ. Ảnh BUG-001 và BUG-002 ghi nhận lần tái hiện với sản phẩm này ngày 02/12/2026.
 
 ```bash
 BASE_URL=https://with-bugs.practicesoftwaretesting.com \
