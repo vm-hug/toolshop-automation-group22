@@ -72,6 +72,16 @@ class HomePage(BasePage):
         self.product_card(name).first.click()
         return ProductPage(self.page)
 
+    def lower_max_price(self) -> list[str]:
+        """Lower the maximum price four steps and return the last response's names."""
+        self.price_slider_max.focus()
+        for _ in range(4):
+            with self.page.expect_response(
+                lambda response: PRODUCT_LIST.search(response.url) is not None
+            ) as filtered:
+                self.page.keyboard.press("PageDown")
+        return [product["name"] for product in filtered.value.json()["data"]]
+
     def prices(self) -> list[float]:
         return [
             float(price.replace("$", "").replace(",", "").strip())

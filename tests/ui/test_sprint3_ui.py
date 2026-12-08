@@ -1,6 +1,5 @@
 """Sprint 3 coverage for catalogue, contact, navigation and account."""
 
-import re
 from urllib.parse import urlsplit
 
 import pytest
@@ -8,50 +7,38 @@ from playwright.sync_api import expect
 
 from pages.account_page import AccountPage
 from pages.contact_page import ContactPage
-from pages.home_page import PRODUCT_LIST, HomePage
+from pages.home_page import HomePage
 
 
 pytestmark = [pytest.mark.ui, pytest.mark.regression]
 
 
-def test_catalogue_lower_price_limit_filters_displayed_products(page):
-    """Goal: verify that the maximum price updates catalogue results.
-    Precondition: the initial catalogue and price slider are visible.
-    Expected: lowering the limit refreshes the grid with matching prices."""
+MESSAGE = "Automated test message from our group, long enough to pass the validation rule."
+
+
+def test_price_slider_max_20_shows_only_products_up_to_20(page):
+    """Goal: verify the maximum price filter.
+    Precondition: the catalogue starts with its default price range.
+    Expected: four PageDown presses set the maximum to 20 and all prices are at most 20."""
     home = HomePage(page).open()
-    expect(home.product_names.first).to_be_visible()
-    slider = home.price_slider_max
-    expect(slider).to_be_visible()
-    initial_limit = int(slider.get_attribute("aria-valuenow"))
-
-    with page.expect_response(
-        lambda response: PRODUCT_LIST.search(response.url) is not None
-    ) as filtered:
-        slider.press("PageDown")
-
-    response = filtered.value
-    assert response.ok, f"Filtering returned HTTP {response.status}"
-    limit = int(slider.get_attribute("aria-valuenow"))
-    assert limit < initial_limit
-    names = [product["name"] for product in response.json()["data"]]
-    assert names, f"No items returned for the price limit {limit}"
-    expect(home.product_names).to_have_text(names)
+    expected_names = home.lower_max_price()
+    expect(home.price_slider_max).to_have_attribute("aria-valuenow", "20")
+    expect(home.product_names).to_have_text(expected_names)
     prices = home.prices()
-    assert len(prices) == len(names)
-    assert all(price <= limit for price in prices), prices
+    assert prices and all(price <= 20 for price in prices), prices
 
 
-def test_contact_nonempty_attachment_shows_file_validation(page, tmp_path):
-    """Goal: verify the contact form validates an attached file.
-    Precondition: a nonempty file is attached to an otherwise empty form.
-    Expected: the form rejects the attachment with its validation message."""
-    attachment = tmp_path / "nonempty.txt"
-    attachment.write_text("Sprint 3 attachment", encoding="utf-8")
-
-    contact = ContactPage(page).open()
-    contact.attach(attachment).submit()
-
-    expect(contact.attachment_error).to_have_text("File should be empty.")
+def test_contact_attachment_with_content_is_rejected(page, tmp_path):
+    """Goal: verify that the contact form rejects a nonempty attachment.
+    Precondition: a text file has content and all other form fields are valid.
+    Expected: the only validation error is File should be empty."""
+    note = tmp_path / "note.txt"
+    note.write_text("not empty", encoding="utf-8")
+    contact = ContactPage(page).open().fill_form(
+        "QA", "Bot", "qa@example.com", "webmaster", MESSAGE
+    )
+    contact.attach(note).submit()
+    expect(contact.errors).to_have_text(["File should be empty."])
 
 
 def test_footer_github_link_opens_repository_in_new_tab(page):
@@ -89,13 +76,13 @@ def test_product_details_show_selected_name_and_unit_price(page):
     assert product.price() > 0
 
 
-def test_account_restored_login_can_open_profile(logged_in_page):
-    """Goal: verify that saved login state gives access to the account.
-    Precondition: the browser context was created from a saved login session.
-    Expected: the account stays open and shows the profile link."""
+def test_account_logged_in_user_sees_own_name(logged_in_page):
+    """Goal: verify account identity after restoring storage_state.
+    Precondition: a fresh context reuses the group's saved login.
+    Expected: the account title is My account and the menu shows QA Bot."""
     account = AccountPage(logged_in_page).open()
-    expect(logged_in_page).to_have_url(re.compile(r"/account$"))
-    expect(account.nav_profile).to_be_visible()
+    expect(account.title).to_have_text("My account")
+    expect(account.nav_menu).to_contain_text("QA Bot")
 
 
 def test_catalogue_category_hammer_shows_only_hammers(page):

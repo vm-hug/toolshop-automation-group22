@@ -93,11 +93,11 @@ Khi mở PR cuối kỳ, chờ cả ba job PROD xanh và lưu link của lượt
 | UI09 | Xác thực | Bỏ trống thông tin | Bấm Login với form trống | Email và mật khẩu trống | Hiện lỗi riêng của hai trường |
 | UI10 | Điều hướng | Nhãn điều hướng | Mở trang chủ và đọc nhãn | Giao diện tiếng Anh | Đúng chữ Contact và Search |
 | UI11 | Danh mục | Phân trang | So metadata API và lưới UI | Trang đầu | Có nút Next nếu còn trang |
-| UI12 | Bộ lọc | Giới hạn giá | Giảm thanh trượt bằng PageDown | Mức giá tối đa mới | Lưới khớp phản hồi và giá không vượt giới hạn |
-| UI13 | Liên hệ | Tệp không rỗng | Đính kèm tệp rồi bấm Send | Tệp TXT có nội dung | Hiện File should be empty |
+| UI12 | Bộ lọc | Giới hạn giá | Nhấn PageDown 4 lần | Giá tối đa 20 | Lưới khớp phản hồi và mọi giá không quá 20 |
+| UI13 | Liên hệ | Tệp không rỗng | Điền form hợp lệ, đính kèm tệp rồi bấm Send | Chủ đề Webmaster, tệp TXT có nội dung | Chỉ hiện File should be empty |
 | UI14 | Điều hướng | Mở tab mới | Bấm link GitHub ở footer | Liên kết repository Toolshop | Đúng URL ở tab mới, tab gốc giữ nguyên |
 | UI15 | Chi tiết | Mở một sản phẩm | Bấm sản phẩm trong lưới | Claw Hammer | Tiêu đề khớp và đơn giá dương |
-| UI16 | Tài khoản | Tái sử dụng phiên đăng nhập | Mở Account từ context mới | Storage state của tài khoản test | Ở trang Account và thấy Profile |
+| UI16 | Tài khoản | Tái sử dụng phiên đăng nhập | Mở Account từ context mới | Storage state của tài khoản test | Tiêu đề My account và menu hiện QA Bot |
 | UI17 | Bộ lọc | Lọc theo danh mục | Chọn Hammer rồi đọc lưới | Hammer | Mọi sản phẩm hiển thị đều là búa |
 | UI18 | Sắp xếp | Sắp xếp giá tăng | Chọn giá tăng và đọc lưới | price,asc | Giá không giảm |
 | UI19 | Sắp xếp | Sắp xếp giá giảm | Chọn giá giảm và đọc lưới | price,desc | Giá không tăng |
