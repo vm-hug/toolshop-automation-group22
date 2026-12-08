@@ -142,8 +142,15 @@ def auth_state(browser, base_url: str, test_user: dict, tmp_path_factory) -> str
     context = browser.new_context(base_url=base_url)
     try:
         page = context.new_page()
-        LoginPage(page).open().login(test_user["email"], test_user["password"])
+        login = LoginPage(page).open().login(test_user["email"], test_user["password"])
         expect(page).to_have_url(re.compile(r"/account$"))
+        # Wait for PROD's authenticated header before capturing localStorage.
+        # BUGGY's hash-routed app uses sessionStorage and may lack this menu.
+        if not BasePage.route_prefix:
+            expect(
+                login.nav_menu,
+                "The authenticated menu must be ready before saving storage_state",
+            ).to_be_visible()
         context.storage_state(path=str(path))
     finally:
         context.close()
